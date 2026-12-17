@@ -1,18 +1,18 @@
 {
-  "htmlBytes": 59083,
+  "htmlBytes": 60629,
   "css": {
-    "file": "blog-d35a355970bf2706.css",
-    "bytes": 104987
+    "file": "blog-92c225da02299521.css",
+    "bytes": 110223
   },
   "js": {
-    "file": "app-015565eec4847307.js",
-    "bytes": 137442
+    "file": "app-db299da25d2e355f.js",
+    "bytes": 137642
   },
   "notFound": {
     "themeFile": "theme-1cd47241f40a4c43.js"
   },
   "previousAssets": [
-    "app-a9d8d61d127ba737.js",
-    "theme-6d8a13671b877d97.js"
+    "blog-d35a355970bf2706.css",
+    "app-015565eec4847307.js"
   ]
 }

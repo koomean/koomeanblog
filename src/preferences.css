@@ -36,8 +36,12 @@ html[data-theme="light"][data-accent="rose"] {
   --accent-fill: #933153;
 }
 html[data-accent] {
-  --glow: color-mix(in srgb, var(--accent) 14%, transparent);
+  --glow: color-mix(in srgb, var(--accent) 11%, transparent);
   --glow-strong: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+html[data-theme="light"][data-accent] {
+  --glow: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 
 html[data-density="compact"] .post,
@@ -45,6 +49,7 @@ html[data-density="compact"] .art-card {
   padding-block: 10px;
   margin-block-end: 8px;
 }
+html[data-density="compact"] .post-hdr { margin-bottom: 7px; }
 html[data-density="compact"] .post-acts { margin-block-start: 4px; }
 
 html[data-motion="reduce"],

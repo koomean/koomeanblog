@@ -23,7 +23,8 @@ function updateBlogMetadata(){
  const route=parseBlogRoute(),missing=S.notFound||route.view==='not-found';
  const labels={articles:blogText('บทความ','Articles'),saved:blogText('บันทึกไว้','Saved'),settings:blogText('ตั้งค่า','Settings'),search:blogText('ค้นหา','Search')};
  const missingLabel=blogText('ไม่พบหน้า','Page not found');
- D('feed-hdr-title').textContent=missing?missingLabel:labels[route.view]||S.profile.webTitle||'Koo Mean Blog';
+ const homeHeading=isMob()?(S.profile.webTitle||'Koo Mean Blog'):blogText('หน้าหลัก','Home');
+ D('feed-hdr-title').textContent=missing?missingLabel:labels[route.view]||homeHeading;
  document.title=(missing?'404 · '+missingLabel:labels[route.view]||'')+(missing||labels[route.view]?' · ':'')+(S.profile.webTitle||'Koo Mean Blog');
  const canonical=document.querySelector('link[rel="canonical"]');
  if(canonical)canonical.href=location.origin+(BLOG_PATHS[route.view]||location.pathname);
@@ -94,4 +95,5 @@ function applyBlogRoute(){
   }
  }finally{blogRouting=false;updateBlogMetadata();}
 }
+window.matchMedia('(min-width: 1024px)').addEventListener('change',updateBlogMetadata);
 window.addEventListener('popstate',applyBlogRoute);

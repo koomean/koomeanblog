@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://koomean-proxy.meanchannel52.workers.dev" crossorigin>
 <link rel="preload" as="image" fetchpriority="high" href="/assets/media-c34486913565949c.webp">
 <link rel="preload" href="/assets/jakarta-cd8db90cd950.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/blog-d35a355970bf2706.css">
-<script src="/assets/app-015565eec4847307.js" defer></script>
+<link rel="stylesheet" href="/assets/blog-92c225da02299521.css">
+<script src="/assets/app-db299da25d2e355f.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#feed-main" data-l10n="Skip to content">ข้ามไปยังเนื้อหา</a>
@@ -32,24 +32,37 @@
     </section><footer class="maintenance-footer"><span>blog.koomean.com</span><span data-maintenance="thanks"></span></footer>
   </div>
 </div>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <path id="icon-home" d="M3 10.5 10.6 4a2.1 2.1 0 0 1 2.8 0L21 10.5v8a2 2 0 0 1-2 2h-4.5V14h-5v6.5H5a2 2 0 0 1-2-2Z"/>
+    <path id="icon-book" d="M12 6.5Q8.5 4 2 5v14q6.5-1.3 10 1.2 3.5-2.5 10-1.2V5q-6.5-1-10 1.5Zm0 0v13.7"/>
+    <path id="icon-saved" d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5V21l-7-4.6L5 21Z"/>
+    <path id="icon-search" d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2.2 5.3L21 21"/>
+    <g id="icon-settings">
+      <path d="m10 2.5-.8 2.2-2.1 1.2-2.3-.4-2 3.5 1.5 1.9v2.2L2.8 15l2 3.5 2.3-.4 2.1 1.2.8 2.2h4l.8-2.2 2.1-1.2 2.3.4 2-3.5-1.5-1.9v-2.2L21.2 9l-2-3.5-2.3.4-2.1-1.2-.8-2.2Z"/>
+      <circle cx="12" cy="12" r="3.5"/>
+    </g>
+    <path id="icon-trends" d="m2 18 7-7 4 4 8-9m-6 0h6v6"/>
+  </defs>
+</svg>
 <div class="root">
   <aside class="sidebar-left">
     <a class="sb-logo" href="/" data-click="navTo" data-a0="home" data-t0="string">
       <div class="logo-mark">KM</div>
-      <div class="logo-text" id="sb-title">Space</div>
+      <div class="logo-text" id="sb-title">Koo Mean Blog</div>
     </a>
     <nav class="sb-nav" aria-label="การนำทางหลัก" data-l10n-aria-label="Main navigation">
       <a href="/" class="sb-item active" id="sbn-home" data-click="navTo" data-a0="home" data-t0="string">
-        <i aria-hidden="true" class="fas fa-house"></i><span data-l10n="Home">หน้าหลัก</span>
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-home"/></svg><span data-l10n="Home">หน้าหลัก</span>
       </a>
       <a href="/article" class="sb-item" id="sbn-articles" data-click="navTo" data-a0="articles" data-t0="string">
-        <i aria-hidden="true" class="fas fa-book-open"></i><span data-l10n="Articles">บทความ</span>
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg><span data-l10n="Articles">บทความ</span>
       </a>
       <a href="/saved" class="sb-item" id="sbn-saved" data-click="navTo" data-a0="saved" data-t0="string">
-        <i aria-hidden="true" class="fas fa-bookmark"></i><span data-l10n="Saved">บันทึกไว้</span>
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-saved"/></svg><span data-l10n="Saved">บันทึกไว้</span>
       </a>
       <a href="/settings" class="sb-item" id="sbn-settings" data-click="openSettings">
-        <i aria-hidden="true" class="fas fa-gear"></i><span data-l10n="Settings">ตั้งค่า</span>
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-settings"/></svg><span data-l10n="Settings">ตั้งค่า</span>
       </a>
     </nav>
     <div class="sb-user-card" id="sb-user-card">
@@ -66,7 +79,7 @@
   <div class="feed-col">
     <div class="feed-hdr">
       <div class="feed-hdr-left">
-        <div class="logo-mark mob-logo" id="mob-logo" style="width:28px;height:28px;font-size:.7rem;display:none">KM</div>
+        <div class="logo-mark mob-logo" id="mob-logo">KM</div>
         <h1 class="feed-hdr-title" id="feed-hdr-title">Timeline</h1>
       </div>
       <button class="auth-pill" id="auth-btn" data-click="onAuthClick">Sign In</button>
@@ -77,8 +90,8 @@
         <p id="not-found-description" data-l10n="The page you’re looking for could not be found. The link may be incorrect or the page may have moved.">ไม่พบหน้าที่คุณกำลังหา ลิงก์อาจไม่ถูกต้อง หรือเนื้อหาถูกย้ายแล้ว</p>
         <nav class="not-found-actions" aria-label="กลับไปยังเนื้อหา" data-l10n-aria-label="Browse content"><a class="not-found-primary" href="/" data-click="navTo" data-a0="home" data-t0="string" data-l10n="Back to home">กลับหน้าหลัก</a><a href="/article" data-click="navTo" data-a0="articles" data-t0="string" data-l10n="Browse all articles">ดูบทความทั้งหมด</a></nav>
       </section>
-      <section id="prof-section" style="border-bottom:1px solid var(--border)">
-        <div class="prof-cover" id="prof-cover" style="background-image:linear-gradient(180deg,rgba(6,8,13,.10),rgba(6,8,13,.60)),url('/assets/media-c34486913565949c.webp');background-size:cover;background-position:center"><div class="cover-fade"></div></div>
+      <section id="prof-section">
+        <div class="prof-cover sky-cover" id="prof-cover" data-sky="/assets/media-c34486913565949c.webp" style="background-image:url('/assets/media-c34486913565949c.webp')"><div class="cover-fade"></div></div>
         <div class="prof-body">
           <div class="prof-av-ring">
             <div class="prof-av-inner">
@@ -89,7 +102,7 @@
           <div class="prof-text">
             <div class="prof-name-row">
               <span class="prof-name" id="prof-name"><span class="sk" style="width:110px;height:17px;display:inline-block"></span></span>
-              <div class="verified"><i aria-hidden="true" class="fas fa-check" style="font-size:.44rem"></i></div>
+              <span class="verified"><i aria-hidden="true" class="fas fa-check"></i></span>
             </div>
             <div class="prof-handle" id="prof-handle">@koomean</div>
             <div class="prof-bio" id="prof-bio">
@@ -97,7 +110,7 @@
               <span class="sk" style="width:60%;height:12px;display:block;margin-top:6px"></span>
             </div>
             <div class="prof-stats" id="prof-stats" style="display:none">
-              <span class="stat-n" id="stat-posts">0</span><span class="stat-l" data-l10n="Posts">โพสต์</span>
+              <span class="stat-n" id="stat-posts">0</span><span class="stat-l" id="stat-unit">โพสต์</span>
             </div>
           </div>
         </div>
@@ -149,28 +162,26 @@
     </div>
   </div>
   <aside class="sidebar-right">
-    <div class="rw">
-      <div class="rw-title"><i aria-hidden="true" class="fas fa-magnifying-glass" style="color:var(--accent);margin-right:8px"></i><span data-l10n="Search posts">ค้นหาโพสต์</span></div>
-      <div class="rw-srch-pad">
-        <div class="rw-sbox">
-          <i aria-hidden="true" class="fas fa-magnifying-glass"></i>
-          <input class="rw-sinput" id="rw-srch" placeholder="พิมพ์เพื่อค้นหา... (Ctrl+K)" autocomplete="off" aria-label="พิมพ์เพื่อค้นหา... (Ctrl+K)" data-l10n-aria-label="Search posts… (Ctrl+K)" data-l10n-placeholder="Search posts… (Ctrl+K)">
-        </div>
-      </div>
+    <div class="rw rw-search">
+      <label class="rw-sbox">
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"/></svg>
+        <input class="rw-sinput" id="rw-srch" placeholder="ค้นหาโพสต์" autocomplete="off" aria-label="ค้นหาโพสต์" aria-keyshortcuts="Control+k Meta+k" data-l10n-aria-label="Search posts" data-l10n-placeholder="Search posts">
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </label>
       <div class="rw-results" id="rw-results" style="display:none"></div>
     </div>
     <div class="rw" id="rw-trends" style="display:none">
-      <div class="rw-title"><i aria-hidden="true" class="fas fa-fire" style="color:var(--err);margin-right:8px"></i><span data-l10n="Trending">เทรนด์ยอดฮิต</span></div>
-      <div class="rw-results" id="trend-desktop" style="display:block;padding:4px 0"></div>
+      <div class="rw-title"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-trends"/></svg><span data-l10n="Trending">เทรนด์ยอดฮิต</span></div>
+      <div class="rw-results" id="trend-desktop" style="display:block"></div>
     </div>
     <div class="rw" id="rw-auth" style="display:none">
       <div class="rw-auth-pad">
-        <div style="font-weight:700;font-size:.9rem;margin-bottom:5px" data-l10n="Sign in">เข้าสู่ระบบ</div>
-        <div style="font-size:.8rem;color:var(--txt2);margin-bottom:13px" data-l10n="To like and comment on posts">เพื่อกด Like และคอมเมนต์</div>
+        <div class="rw-title" data-l10n="Sign in">เข้าสู่ระบบ</div>
+        <p data-l10n="Like and comment on posts.">เพื่อกดถูกใจและแสดงความคิดเห็น</p>
         <button class="rw-auth-btn" data-click="openModal" data-a0="login-modal" data-t0="string"><i aria-hidden="true" class="fab fa-google" style="margin-right:6px"></i><span data-l10n="Sign in with Google">เข้าสู่ระบบด้วย Google</span></button>
       </div>
     </div>
-    <div class="rw">
+    <div class="rw rw-about">
       <div class="rw-title" data-l10n="About">เกี่ยวกับ</div>
       <div class="rw-about-pad">
         <p id="rw-bio"></p>
@@ -178,18 +189,18 @@
           <div class="rw-link" data-click="openExternal" data-a0="https://koomean.com/" data-t0="string" data-a1="_blank" data-t1="string" role="button" tabindex="0"><i aria-hidden="true" class="fas fa-globe"></i><span data-l10n="Website">เว็บไซต์</span></div>
           <div class="rw-link" data-click="openExternal" data-a0="https://youtube.com/@koomean" data-t0="string" data-a1="_blank" data-t1="string" role="button" tabindex="0"><i aria-hidden="true" class="fab fa-youtube"></i>YouTube</div>
         </div>
-        <div style="margin-top:12px;font-size:.71rem;color:var(--txt3)">Koo Mean Blog v4.0.0 · @koomean</div>
+        <div class="rw-version">Koo Mean Blog v4.0.0 · @koomean</div>
       </div>
     </div>
   </aside>
 </div>
 <nav class="mob-nav" id="mob-nav" aria-label="การนำทางหลัก" data-l10n-aria-label="Main navigation">
-  <a href="/" class="mnav-btn active" id="mnav-home" data-click="navTo" data-a0="home" data-t0="string"><i aria-hidden="true" class="fas fa-house"></i><span data-l10n="Home">หน้าหลัก</span></a>
-  <a href="/search" class="mnav-btn" id="mnav-search" data-click="openMobSearch"><i aria-hidden="true" class="fas fa-magnifying-glass"></i><span data-l10n="Search">ค้นหา</span></a>
+  <a href="/" class="mnav-btn active" id="mnav-home" data-click="navTo" data-a0="home" data-t0="string"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-home"/></svg><span data-l10n="Home">หน้าหลัก</span></a>
+  <a href="/search" class="mnav-btn" id="mnav-search" data-click="openMobSearch"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"/></svg><span data-l10n="Search">ค้นหา</span></a>
   <button class="mnav-fab hidden" id="mnav-fab" data-click="openCompose" title="สร้างโพสต์" aria-label="สร้างโพสต์" data-l10n-aria-label="Create post" data-l10n-title="Create post"><i aria-hidden="true" class="fas fa-plus"></i></button>
-  <a href="/article" class="mnav-btn" id="mnav-articles" data-click="navTo" data-a0="articles" data-t0="string"><i aria-hidden="true" class="fas fa-book-open"></i><span data-l10n="Articles">บทความ</span></a>
-  <a href="/saved" class="mnav-btn" id="mnav-saved" data-click="navTo" data-a0="saved" data-t0="string"><i aria-hidden="true" class="fas fa-bookmark"></i><span data-l10n="Saved">บันทึก</span></a>
-  <a href="/settings" class="mnav-btn" id="mnav-settings" data-click="openSettings"><i aria-hidden="true" class="fas fa-gear"></i><span data-l10n="Settings">ตั้งค่า</span></a>
+  <a href="/article" class="mnav-btn" id="mnav-articles" data-click="navTo" data-a0="articles" data-t0="string"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg><span data-l10n="Articles">บทความ</span></a>
+  <a href="/saved" class="mnav-btn" id="mnav-saved" data-click="navTo" data-a0="saved" data-t0="string"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-saved"/></svg><span data-l10n="Saved">บันทึก</span></a>
+  <a href="/settings" class="mnav-btn" id="mnav-settings" data-click="openSettings"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-settings"/></svg><span data-l10n="Settings">ตั้งค่า</span></a>
 </nav>
 <div class="mob-srch-overlay" id="mob-srch">
   <div class="mob-srch-hdr">
@@ -244,6 +255,7 @@
   <div class="set-drawer">
     <div class="settings-main" id="set-main">
       <header class="set-hdr">
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-settings"/></svg>
         <h2 class="set-hdr-t" id="settings-title" data-l10n="Settings">ตั้งค่า</h2>
         <button type="button" class="set-close" data-click="closeSettings" aria-label="ปิดหน้าตั้งค่า" data-l10n-aria-label="Close Settings"><i aria-hidden="true" class="fas fa-times"></i></button>
       </header>
@@ -252,7 +264,7 @@
           <h3 class="set-gl" id="settings-appearance-title" data-l10n="Appearance and reading">การแสดงผลและการอ่าน</h3>
           <div class="settings-appearance">
             <figure class="settings-preview">
-              <figcaption class="settings-preview-caption" data-l10n="Reading preview">ตัวอย่างการอ่าน</figcaption>
+              <figcaption class="settings-preview-caption"><i class="far fa-eye" aria-hidden="true"></i><span data-l10n="Reading preview">ตัวอย่างการอ่าน</span></figcaption>
               <div class="settings-preview-sample">
                 <h4 class="settings-preview-title" data-l10n="Notes along the way">บันทึกระหว่างทาง</h4>
                 <p class="settings-preview-text" data-l10n="A record of things I’ve tried, what I learned, and what I want to remember.">เรื่องเล่าจากสิ่งที่ลองทำ บันทึกวิธีคิดและบทเรียนไว้กลับมาอ่าน</p>
@@ -366,6 +378,8 @@
               <span class="settings-version" id="settings-version" data-l10n="Version 4.0.0">เวอร์ชัน 4.0.0</span>
             </div>
             <ul class="settings-release-changes" id="settings-whats-new">
+              <li data-l10n="Post text and images now span the full width below the author’s name.">ขยายพื้นที่แสดงข้อความและรูปในโพสต์ให้เต็มความกว้างใต้ชื่อผู้เขียน</li>
+              <li data-l10n="Switch between Thai and English, or follow your device language. Choose a language for each post in Google Translate.">เลือกภาษาไทย อังกฤษ หรือตามอุปกรณ์ และเลือกภาษาแปลแต่ละโพสต์ผ่าน Google Translate ได้</li>
               <li data-l10n="Redesigned Settings with a live reading preview.">ปรับหน้าตั้งค่าใหม่ พร้อมตัวอย่างการอ่านที่เปลี่ยนตามค่าที่เลือก</li>
               <li data-l10n="Adjust your theme, accent color, text size, spacing, and motion. Preferences are saved in this browser.">ปรับธีม สีเน้น ขนาดตัวอักษร ระยะห่าง และการเคลื่อนไหวได้ ค่าที่เลือกจะบันทึกไว้ในเบราว์เซอร์นี้</li>
               <li data-l10n="Thai text across the blog uses Noto Sans Thai.">ใช้ Noto Sans Thai สำหรับข้อความภาษาไทยทั่วทั้งบล็อก</li>

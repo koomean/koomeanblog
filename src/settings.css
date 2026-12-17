@@ -4,13 +4,15 @@
 }
 
 .set-panel .set-bd {
-  background: rgba(7, 15, 29, .58);
+  background: var(--scrim);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .set-panel .set-drawer {
   width: min(var(--settings-width), 100%);
-  background: var(--s1) !important;
-  border-color: var(--borderH);
+  background: var(--bg) !important;
+  border-color: var(--border);
   border-radius: 0;
   box-shadow: -18px 0 60px rgba(7, 15, 29, .21);
 }
@@ -29,6 +31,12 @@
   border-color: var(--border);
 }
 
+.set-panel .set-hdr .ui-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+
 .set-panel .set-hdr-t {
   color: var(--txt);
   font-size: 1.75rem;
@@ -39,8 +47,8 @@
 .set-panel .back-btn {
   width: 44px;
   height: 44px;
-  border-color: var(--borderH);
-  border-radius: 12px;
+  border-color: transparent;
+  border-radius: 50%;
   font-size: 1rem;
 }
 
@@ -78,11 +86,13 @@
 .settings-preview {
   --preview-pad: clamp(16px, 3vw, 23px);
   --preview-gap: 7px;
-  --preview-leading: 1.66;
+  --preview-leading: 1.8;
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 13px;
-  background: var(--s2);
+  border-radius: var(--r);
+  background: var(--card);
+  box-shadow: var(--sh);
+  overflow: hidden;
   overflow-wrap: anywhere;
 }
 
@@ -93,9 +103,12 @@ html[data-density="compact"] .settings-preview {
 }
 
 .settings-preview-caption {
-  padding: 9px 15px;
-  border-bottom: 1px solid var(--border);
-  color: var(--txt2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px var(--preview-pad);
+  color: var(--accent);
+  background: var(--glow);
   font-size: .8rem;
   font-weight: 700;
   line-height: 1.45;
@@ -106,10 +119,6 @@ html[data-density="compact"] .settings-preview {
   justify-items: start;
   gap: var(--preview-gap);
   padding: var(--preview-pad);
-  border-radius: 0 0 12px 12px;
-  border-inline-start: 3px solid var(--accent);
-  background: var(--card, var(--s1));
-  background: color-mix(in srgb, var(--accent) 5%, var(--card, var(--s1)));
 }
 
 .settings-preview-title {
@@ -123,17 +132,17 @@ html[data-density="compact"] .settings-preview {
 .settings-preview-text {
   max-width: 46ch;
   color: var(--txt2);
-  font-size: calc(.96rem * var(--reading-scale, 1));
+  font-size: calc(1rem * var(--reading-scale, 1));
   line-height: var(--preview-leading);
 }
 
 .settings-preview-tag {
   margin-top: var(--preview-gap);
   padding: 2px 9px;
-  border-radius: 999px;
+  border-radius: 9px;
   color: var(--accent);
   background: var(--glow);
-  font-size: calc(.76rem * var(--reading-scale, 1));
+  font-size: .8rem;
   font-weight: 700;
   line-height: 1.55;
 }
@@ -168,10 +177,10 @@ html[data-density="compact"] .settings-preview {
   max-width: none;
   min-height: 44px;
   padding: 7px 9px;
-  border: 1px solid var(--borderH);
-  border-radius: 9px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
   color: var(--txt);
-  background: var(--s2);
+  background: var(--card);
   font: inherit;
   font-size: 1rem;
   color-scheme: inherit;
@@ -198,14 +207,14 @@ html[data-density="compact"] .settings-preview {
   gap: 7px;
 }
 
-.settings-swatch-blue { --swatch: #2b5796; }
+.settings-swatch-blue { --swatch: #285bd1; }
 .settings-swatch-violet { --swatch: #6947a9; }
 .settings-swatch-teal { --swatch: #176c63; }
 .settings-swatch-rose { --swatch: #934360; }
 
 .settings-swatch {
   display: flex;
-  min-height: 54px;
+  min-height: 62px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -213,7 +222,7 @@ html[data-density="compact"] .settings-preview {
   padding: 6px 2px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--s2);
+  background: var(--card);
   color: var(--txt);
   cursor: pointer;
   font-size: .8rem;
@@ -341,8 +350,8 @@ html[data-density="compact"] .settings-preview {
 .settings-release {
   padding: clamp(14px, 3vw, 20px);
   border: 1px solid var(--border);
-  border-radius: 13px;
-  background: var(--card, var(--s1));
+  border-radius: var(--r);
+  background: var(--card);
 }
 
 .settings-release-header {
@@ -447,7 +456,13 @@ html[data-density="compact"] .settings-preview {
 }
 
 @media (max-width: 450px) {
-  .set-panel .set-hdr-t {
+  .set-panel .set-hdr .ui-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+
+.set-panel .set-hdr-t {
     font-size: 1.55rem;
   }
 

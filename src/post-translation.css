@@ -1,7 +1,3 @@
-.post-acts:has(.post-translate-action) {
-  flex-wrap: wrap;
-}
-
 html[data-theme] .post-translate-action {
   color: var(--accent);
   font-weight: 700;
@@ -50,11 +46,5 @@ html[data-theme] .post-translate-action {
 }
 
 @media (max-width: 360px) {
-  .post-acts:has(.post-translate-action) .act {
-    min-width: 34px;
-  }
-
-  .post-translate-label {
-    display: none;
-  }
+  .post-translate-label { display: none; }
 }

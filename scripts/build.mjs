@@ -16,7 +16,7 @@ const scripts=[presence],styles=[fs.readFileSync('src/vendor.css','utf8'),fs.rea
 const cover=JSON.parse(fs.readFileSync('media-optimization.json','utf8')).find(item=>item.kind==='cover');
 if(cover){
  const coverPath='/assets/'+cover.file;
- html=html.replace('<div class="prof-cover" id="prof-cover">',`<div class="prof-cover" id="prof-cover" style="background-image:linear-gradient(180deg,rgba(6,8,13,.10),rgba(6,8,13,.60)),url('${coverPath}');background-size:cover;background-position:center">`);
+ html=html.replace('<div class="prof-cover" id="prof-cover">',`<div class="prof-cover sky-cover" id="prof-cover" data-sky="${coverPath}" style="background-image:url('${coverPath}')">`);
  html=html.replace('</head>','<link rel="preload" as="image" fetchpriority="high" href="'+coverPath+'">\n</head>');
 }
 

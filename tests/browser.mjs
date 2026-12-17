@@ -50,12 +50,32 @@ try{
      getComputedStyle(document.querySelector('.post-txt')).fontFamily.includes('Plus Jakarta Sans')&&
      getComputedStyle(document.querySelector('.feed-hdr-title')).fontFamily.includes('Bricolage Grotesque');
  }),'Thai uses the bundled Noto face and Latin keeps the existing text and heading families');
+ const originalSky=Object.keys(JSON.parse(fs.readFileSync('src/media-map.json','utf8'))).find(url=>url.includes('kind=background'));
+ check(await page.evaluate(sky=>{
+   const cover=D('prof-cover'),profile=S.profile;
+   const illustrated=()=>getComputedStyle(cover.querySelector('.cover-fade')).display!=='none';
+   applySpaceProfile({...profile,coverUrl:sky});
+   const bundled=illustrated();
+   applySpaceProfile({...profile,coverUrl:'https://media.example.invalid/custom.svg'});
+   const custom=!illustrated()&&cover.style.backgroundImage.includes('custom.svg');
+   applySpaceProfile(profile);
+   return bundled&&custom&&!illustrated();
+ },originalSky),'the sky illustration only accompanies the original cover');
  check(await page.evaluate(()=>!localStorage.getItem('kms_v3')),'legacy JWT removed from persistent storage');
  await page.locator('.post-tag').first().click();check(await page.evaluate(()=>!window.__xss),'malicious hashtag is inert data when clicked');
  await page.evaluate(()=>{clearTagFilter();S.posts[0].hashtags=['technology'];renderFeed()});
  await page.locator('[data-click="toggleSave"]').click();await page.locator('#sbn-saved').click();check(await page.locator('#post-2').count()===1,'bookmark and saved feed work through delegated actions');
  await page.locator('#sbn-home').click();await page.locator('[data-click="toggleCmts"]').click();check(await page.locator('#cmts-2').isVisible(),'comments toggle');
- await page.locator('#rw-srch').fill('เทคโนโลยี');await page.waitForSelector('#rw-results .rw-hit');check(true,'desktop search renders without unsafe handlers');await page.locator('#rw-srch').fill('');
+ await page.setViewportSize({width:1024,height:440});
+ await page.keyboard.press('Control+k');
+ check(await page.evaluate(()=>document.activeElement===D('rw-srch')),'the search shortcut focuses the desktop field');
+ await page.locator('#rw-srch').fill('เทคโนโลยี');await page.waitForSelector('#rw-results .rw-hit');check(true,'desktop search renders without unsafe handlers');
+ check(await page.evaluate(()=>{
+   const rail=document.querySelector('.sidebar-right');
+   return rail.scrollHeight>rail.clientHeight&&[...rail.querySelectorAll('.rw')].every(el=>el.scrollHeight<=el.clientHeight+1);
+ }),'short desktop windows scroll the sidebar without clipping its search results and controls');
+ await page.locator('#rw-srch').fill('');
+ await page.setViewportSize({width:1440,height:960});
  await page.locator('.post-media').click();check(await page.locator('#lightbox').isVisible(),'image lightbox');await page.keyboard.press('Escape');
  check(!requests.some(u=>u.startsWith('https://accounts.google.com/')),'reading and interacting does not download Google Sign-In');
  await page.locator('#auth-btn').click();await page.waitForFunction(()=>document.getElementById('login-modal').contains(document.activeElement));check(requests.some(u=>u.startsWith('https://accounts.google.com/')),'Google library loads only on explicit sign in');
@@ -112,6 +132,15 @@ try{
  await language.selectOption('en');
  check(await page.locator('html').getAttribute('lang')==='en'&&await settings.locator('#settings-title').innerText()==='Settings'&&await page.locator('#sbn-articles span').innerText()==='Articles','switching to English updates settings and navigation in place');
  check((await page.locator('#post-2 .post-txt').innerText()).includes('แบ่งปันเรื่องราว'),'switching interface language preserves original post text');
+ for(const width of [320,390,1024]){
+   await page.setViewportSize({width,height:740});
+   check(await page.evaluate(()=>{
+     const acts=document.querySelector('#post-2 .post-acts');
+     const first=acts.querySelector('button').getBoundingClientRect();
+     return acts.scrollWidth<=acts.clientWidth&&[...acts.children].every(el=>Math.abs(el.getBoundingClientRect().top-first.top)<2);
+   }),'English post actions and view count fit on one row at '+width+'px');
+ }
+ await page.setViewportSize({width:1440,height:960});
  await page.reload();
  await settings.waitFor();
  check(await language.inputValue()==='en'&&await page.locator('html').getAttribute('lang')==='en','explicit interface language is restored on reload');

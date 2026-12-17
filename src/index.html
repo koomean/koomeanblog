@@ -1514,25 +1514,39 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
 <script>/* BUILD_MAINTENANCE */</script>
 
 
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <path id="icon-home" d="M3 10.5 10.6 4a2.1 2.1 0 0 1 2.8 0L21 10.5v8a2 2 0 0 1-2 2h-4.5V14h-5v6.5H5a2 2 0 0 1-2-2Z"/>
+    <path id="icon-book" d="M12 6.5Q8.5 4 2 5v14q6.5-1.3 10 1.2 3.5-2.5 10-1.2V5q-6.5-1-10 1.5Zm0 0v13.7"/>
+    <path id="icon-saved" d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5V21l-7-4.6L5 21Z"/>
+    <path id="icon-search" d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2.2 5.3L21 21"/>
+    <g id="icon-settings">
+      <path d="m10 2.5-.8 2.2-2.1 1.2-2.3-.4-2 3.5 1.5 1.9v2.2L2.8 15l2 3.5 2.3-.4 2.1 1.2.8 2.2h4l.8-2.2 2.1-1.2 2.3.4 2-3.5-1.5-1.9v-2.2L21.2 9l-2-3.5-2.3.4-2.1-1.2-.8-2.2Z"/>
+      <circle cx="12" cy="12" r="3.5"/>
+    </g>
+    <path id="icon-trends" d="m2 18 7-7 4 4 8-9m-6 0h6v6"/>
+  </defs>
+</svg>
+
 <div class="root">
 
   <aside class="sidebar-left">
     <a class="sb-logo" href="/" data-click="navTo" data-a0="home" data-t0="string">
       <div class="logo-mark">KM</div>
-      <div class="logo-text" id="sb-title">Space</div>
+      <div class="logo-text" id="sb-title">Koo Mean Blog</div>
     </a>
     <nav class="sb-nav" aria-label="การนำทางหลัก" data-l10n-aria-label="Main navigation">
       <a href="/" class="sb-item active" id="sbn-home" data-click="navTo" data-a0="home" data-t0="string">
-        <i aria-hidden="true" class="fas fa-house"></i><span data-l10n="Home">หน้าหลัก</span>
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-home"/></svg><span data-l10n="Home">หน้าหลัก</span>
       </a>
       <a href="/article" class="sb-item" id="sbn-articles" data-click="navTo" data-a0="articles" data-t0="string">
-        <i aria-hidden="true" class="fas fa-book-open"></i><span data-l10n="Articles">บทความ</span>
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg><span data-l10n="Articles">บทความ</span>
       </a>
       <a href="/saved" class="sb-item" id="sbn-saved" data-click="navTo" data-a0="saved" data-t0="string">
-        <i aria-hidden="true" class="fas fa-bookmark"></i><span data-l10n="Saved">บันทึกไว้</span>
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-saved"/></svg><span data-l10n="Saved">บันทึกไว้</span>
       </a>
       <a href="/settings" class="sb-item" id="sbn-settings" data-click="openSettings">
-        <i aria-hidden="true" class="fas fa-gear"></i><span data-l10n="Settings">ตั้งค่า</span>
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-settings"/></svg><span data-l10n="Settings">ตั้งค่า</span>
       </a>
     </nav>
     <div class="sb-user-card" id="sb-user-card">
@@ -1550,7 +1564,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
   <div class="feed-col">
     <div class="feed-hdr">
       <div class="feed-hdr-left">
-        <div class="logo-mark mob-logo" id="mob-logo" style="width:28px;height:28px;font-size:.7rem;display:none">KM</div>
+        <div class="logo-mark mob-logo" id="mob-logo">KM</div>
         <h1 class="feed-hdr-title" id="feed-hdr-title">Timeline</h1>
       </div>
       <button class="auth-pill" id="auth-btn" data-click="onAuthClick">Sign In</button>
@@ -1562,7 +1576,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
         <p id="not-found-description" data-l10n="The page you’re looking for could not be found. The link may be incorrect or the page may have moved.">ไม่พบหน้าที่คุณกำลังหา ลิงก์อาจไม่ถูกต้อง หรือเนื้อหาถูกย้ายแล้ว</p>
         <nav class="not-found-actions" aria-label="กลับไปยังเนื้อหา" data-l10n-aria-label="Browse content"><a class="not-found-primary" href="/" data-click="navTo" data-a0="home" data-t0="string" data-l10n="Back to home">กลับหน้าหลัก</a><a href="/article" data-click="navTo" data-a0="articles" data-t0="string" data-l10n="Browse all articles">ดูบทความทั้งหมด</a></nav>
       </section>
-      <section id="prof-section" style="border-bottom:1px solid var(--border)">
+      <section id="prof-section">
         <div class="prof-cover" id="prof-cover"><div class="cover-fade"></div></div>
         <div class="prof-body">
           <div class="prof-av-ring">
@@ -1574,7 +1588,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
           <div class="prof-text">
             <div class="prof-name-row">
               <span class="prof-name" id="prof-name"><span class="sk" style="width:110px;height:17px;display:inline-block"></span></span>
-              <div class="verified"><i aria-hidden="true" class="fas fa-check" style="font-size:.44rem"></i></div>
+              <span class="verified"><i aria-hidden="true" class="fas fa-check"></i></span>
             </div>
             <div class="prof-handle" id="prof-handle">@koomean</div>
             <div class="prof-bio" id="prof-bio">
@@ -1582,7 +1596,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
               <span class="sk" style="width:60%;height:12px;display:block;margin-top:6px"></span>
             </div>
             <div class="prof-stats" id="prof-stats" style="display:none">
-              <span class="stat-n" id="stat-posts">0</span><span class="stat-l" data-l10n="Posts">โพสต์</span>
+              <span class="stat-n" id="stat-posts">0</span><span class="stat-l" id="stat-unit">โพสต์</span>
             </div>
           </div>
         </div>
@@ -1640,31 +1654,29 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
   </div>
 
   <aside class="sidebar-right">
-    <div class="rw">
-      <div class="rw-title"><i aria-hidden="true" class="fas fa-magnifying-glass" style="color:var(--accent);margin-right:8px"></i><span data-l10n="Search posts">ค้นหาโพสต์</span></div>
-      <div class="rw-srch-pad">
-        <div class="rw-sbox">
-          <i aria-hidden="true" class="fas fa-magnifying-glass"></i>
-          <input class="rw-sinput" id="rw-srch" placeholder="พิมพ์เพื่อค้นหา... (Ctrl+K)" autocomplete="off" aria-label="พิมพ์เพื่อค้นหา... (Ctrl+K)" data-l10n-aria-label="Search posts… (Ctrl+K)" data-l10n-placeholder="Search posts… (Ctrl+K)">
-        </div>
-      </div>
+    <div class="rw rw-search">
+      <label class="rw-sbox">
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"/></svg>
+        <input class="rw-sinput" id="rw-srch" placeholder="ค้นหาโพสต์" autocomplete="off" aria-label="ค้นหาโพสต์" aria-keyshortcuts="Control+k Meta+k" data-l10n-aria-label="Search posts" data-l10n-placeholder="Search posts">
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </label>
       <div class="rw-results" id="rw-results" style="display:none"></div>
     </div>
 
     <div class="rw" id="rw-trends" style="display:none">
-      <div class="rw-title"><i aria-hidden="true" class="fas fa-fire" style="color:var(--err);margin-right:8px"></i><span data-l10n="Trending">เทรนด์ยอดฮิต</span></div>
-      <div class="rw-results" id="trend-desktop" style="display:block;padding:4px 0"></div>
+      <div class="rw-title"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-trends"/></svg><span data-l10n="Trending">เทรนด์ยอดฮิต</span></div>
+      <div class="rw-results" id="trend-desktop" style="display:block"></div>
     </div>
 
     <div class="rw" id="rw-auth" style="display:none">
       <div class="rw-auth-pad">
-        <div style="font-weight:700;font-size:.9rem;margin-bottom:5px" data-l10n="Sign in">เข้าสู่ระบบ</div>
-        <div style="font-size:.8rem;color:var(--txt2);margin-bottom:13px" data-l10n="To like and comment on posts">เพื่อกด Like และคอมเมนต์</div>
+        <div class="rw-title" data-l10n="Sign in">เข้าสู่ระบบ</div>
+        <p data-l10n="Like and comment on posts.">เพื่อกดถูกใจและแสดงความคิดเห็น</p>
         <button class="rw-auth-btn" data-click="openModal" data-a0="login-modal" data-t0="string"><i aria-hidden="true" class="fab fa-google" style="margin-right:6px"></i><span data-l10n="Sign in with Google">เข้าสู่ระบบด้วย Google</span></button>
       </div>
     </div>
 
-    <div class="rw">
+    <div class="rw rw-about">
       <div class="rw-title" data-l10n="About">เกี่ยวกับ</div>
       <div class="rw-about-pad">
         <p id="rw-bio"></p>
@@ -1672,7 +1684,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
           <div class="rw-link" data-click="openExternal" data-a0="https://koomean.com/" data-t0="string" data-a1="_blank" data-t1="string" role="button" tabindex="0"><i aria-hidden="true" class="fas fa-globe"></i><span data-l10n="Website">เว็บไซต์</span></div>
           <div class="rw-link" data-click="openExternal" data-a0="https://youtube.com/@koomean" data-t0="string" data-a1="_blank" data-t1="string" role="button" tabindex="0"><i aria-hidden="true" class="fab fa-youtube"></i>YouTube</div>
         </div>
-        <div style="margin-top:12px;font-size:.71rem;color:var(--txt3)">Koo Mean Blog v4.0.0 · @koomean</div>
+        <div class="rw-version">Koo Mean Blog v4.0.0 · @koomean</div>
       </div>
     </div>
   </aside>
@@ -1680,12 +1692,12 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
 </div>
 
 <nav class="mob-nav" id="mob-nav" aria-label="การนำทางหลัก" data-l10n-aria-label="Main navigation">
-  <a href="/" class="mnav-btn active" id="mnav-home" data-click="navTo" data-a0="home" data-t0="string"><i aria-hidden="true" class="fas fa-house"></i><span data-l10n="Home">หน้าหลัก</span></a>
-  <a href="/search" class="mnav-btn" id="mnav-search" data-click="openMobSearch"><i aria-hidden="true" class="fas fa-magnifying-glass"></i><span data-l10n="Search">ค้นหา</span></a>
+  <a href="/" class="mnav-btn active" id="mnav-home" data-click="navTo" data-a0="home" data-t0="string"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-home"/></svg><span data-l10n="Home">หน้าหลัก</span></a>
+  <a href="/search" class="mnav-btn" id="mnav-search" data-click="openMobSearch"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"/></svg><span data-l10n="Search">ค้นหา</span></a>
   <button class="mnav-fab hidden" id="mnav-fab" data-click="openCompose" title="สร้างโพสต์" aria-label="สร้างโพสต์" data-l10n-aria-label="Create post" data-l10n-title="Create post"><i aria-hidden="true" class="fas fa-plus"></i></button>
-  <a href="/article" class="mnav-btn" id="mnav-articles" data-click="navTo" data-a0="articles" data-t0="string"><i aria-hidden="true" class="fas fa-book-open"></i><span data-l10n="Articles">บทความ</span></a>
-  <a href="/saved" class="mnav-btn" id="mnav-saved" data-click="navTo" data-a0="saved" data-t0="string"><i aria-hidden="true" class="fas fa-bookmark"></i><span data-l10n="Saved">บันทึก</span></a>
-  <a href="/settings" class="mnav-btn" id="mnav-settings" data-click="openSettings"><i aria-hidden="true" class="fas fa-gear"></i><span data-l10n="Settings">ตั้งค่า</span></a>
+  <a href="/article" class="mnav-btn" id="mnav-articles" data-click="navTo" data-a0="articles" data-t0="string"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg><span data-l10n="Articles">บทความ</span></a>
+  <a href="/saved" class="mnav-btn" id="mnav-saved" data-click="navTo" data-a0="saved" data-t0="string"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-saved"/></svg><span data-l10n="Saved">บันทึก</span></a>
+  <a href="/settings" class="mnav-btn" id="mnav-settings" data-click="openSettings"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-settings"/></svg><span data-l10n="Settings">ตั้งค่า</span></a>
 </nav>
 
 <div class="mob-srch-overlay" id="mob-srch">
@@ -1745,6 +1757,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
   <div class="set-drawer">
     <div class="settings-main" id="set-main">
       <header class="set-hdr">
+        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-settings"/></svg>
         <h2 class="set-hdr-t" id="settings-title" data-l10n="Settings">ตั้งค่า</h2>
         <button type="button" class="set-close" data-click="closeSettings" aria-label="ปิดหน้าตั้งค่า" data-l10n-aria-label="Close Settings"><i aria-hidden="true" class="fas fa-times"></i></button>
       </header>
@@ -1753,7 +1766,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
           <h3 class="set-gl" id="settings-appearance-title" data-l10n="Appearance and reading">การแสดงผลและการอ่าน</h3>
           <div class="settings-appearance">
             <figure class="settings-preview">
-              <figcaption class="settings-preview-caption" data-l10n="Reading preview">ตัวอย่างการอ่าน</figcaption>
+              <figcaption class="settings-preview-caption"><i class="far fa-eye" aria-hidden="true"></i><span data-l10n="Reading preview">ตัวอย่างการอ่าน</span></figcaption>
               <div class="settings-preview-sample">
                 <h4 class="settings-preview-title" data-l10n="Notes along the way">บันทึกระหว่างทาง</h4>
                 <p class="settings-preview-text" data-l10n="A record of things I’ve tried, what I learned, and what I want to remember.">เรื่องเล่าจากสิ่งที่ลองทำ บันทึกวิธีคิดและบทเรียนไว้กลับมาอ่าน</p>
@@ -1870,6 +1883,8 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
               <span class="settings-version" id="settings-version" data-l10n="Version 4.0.0">เวอร์ชัน 4.0.0</span>
             </div>
             <ul class="settings-release-changes" id="settings-whats-new">
+              <li data-l10n="Post text and images now span the full width below the author’s name.">ขยายพื้นที่แสดงข้อความและรูปในโพสต์ให้เต็มความกว้างใต้ชื่อผู้เขียน</li>
+              <li data-l10n="Switch between Thai and English, or follow your device language. Choose a language for each post in Google Translate.">เลือกภาษาไทย อังกฤษ หรือตามอุปกรณ์ และเลือกภาษาแปลแต่ละโพสต์ผ่าน Google Translate ได้</li>
               <li data-l10n="Redesigned Settings with a live reading preview.">ปรับหน้าตั้งค่าใหม่ พร้อมตัวอย่างการอ่านที่เปลี่ยนตามค่าที่เลือก</li>
               <li data-l10n="Adjust your theme, accent color, text size, spacing, and motion. Preferences are saved in this browser.">ปรับธีม สีเน้น ขนาดตัวอักษร ระยะห่าง และการเคลื่อนไหวได้ ค่าที่เลือกจะบันทึกไว้ในเบราว์เซอร์นี้</li>
               <li data-l10n="Thai text across the blog uses Noto Sans Thai.">ใช้ Noto Sans Thai สำหรับข้อความภาษาไทยทั่วทั้งบล็อก</li>
@@ -2174,8 +2189,11 @@ function fmt(ts) {
   }
   return blogText(blogDateFormats.th,blogDateFormats.en).format(date);
 }
+function postUnit(count) {
+  return blogText('โพสต์',count===1?'post':'posts');
+}
 function postCountLabel(count) {
-  return blogText(`${count} โพสต์`,`${count} ${count===1?'post':'posts'}`);
+  return count+' '+postUnit(count);
 }
 function decodeJwt(t){try{return JSON.parse(decodeURIComponent(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')));}catch{return null;}}
 // Google ID token อายุ ~1 ชม. — เช็คก่อน restore session
@@ -2335,7 +2353,6 @@ function applySpaceProfile(sp){
   };
   document.title=S.profile.webTitle;
   ['web-title','sb-title','set-app-name'].forEach(id=>{const el=D(id);if(el)el.textContent=S.profile.webTitle;});
-  D('feed-hdr-title').textContent=S.profile.webTitle;
   D('prof-name').textContent=S.profile.name;
   D('prof-handle').textContent=S.profile.handle||'@koomean';
   D('prof-bio').textContent=S.profile.bio;
@@ -2344,10 +2361,10 @@ function applySpaceProfile(sp){
   if(pc){
     if(sp.coverUrl){
       const safeCover=imageUrl(sp.coverUrl).replace(/["'()\\]/g,'');
-      pc.style.backgroundImage=`linear-gradient(180deg, rgba(6,8,13,.10), rgba(6,8,13,.60)), url("${safeCover}")`;
-      pc.style.backgroundSize='cover';
-      pc.style.backgroundPosition='center';
+      pc.classList.toggle('sky-cover',safeCover===location.origin+pc.dataset.sky);
+      pc.style.backgroundImage=`url("${safeCover}")`;
     }else{
+      pc.classList.remove('sky-cover');
       pc.style.backgroundImage='';
     }
   }
@@ -2362,6 +2379,7 @@ function setPosts(posts, opts={}){
   persistSaved();
   lastPostsSig=postsSig(S.posts);
   D('stat-posts').textContent=S.posts.length;
+  D('stat-unit').textContent=postUnit(S.posts.length);
   D('prof-stats').style.display=S.posts.length?'flex':'none';
   if(opts.render!==false)renderFeed();
 }
@@ -2482,8 +2500,8 @@ function getHashtags(){
 function renderHashtagsUI(){
   const tags=getHashtags();if(!tags.length)return '';
   let h='';tags.forEach((t,i)=>{
-    h+=`<div class="rw-hit" style="padding:10px 14px" data-click="filterByTag" data-a0="${esc(t.tag.replace(/^#/,''))}" data-t0="string" role="button" tabindex="0">
-      <div style="font-size:1.1rem;color:var(--accent);font-weight:800;width:24px">${i+1}</div>
+    h+=`<div class="rw-hit trend" data-click="filterByTag" data-a0="${esc(t.tag.replace(/^#/,''))}" data-t0="string" role="button" tabindex="0">
+      <div class="trend-rank">${i+1}</div>
       <div class="rw-hit-body">
         <div class="rw-hit-name">${esc(t.tag)}</div>
         <div class="rw-hit-txt">${postCountLabel(t.count)}</div>
@@ -2493,7 +2511,7 @@ function renderHashtagsUI(){
 }
 function getEmptySearchHtml(){
   const th=renderHashtagsUI();
-  if(th)return `<div class="sec-label" style="border:none">${blogText('🔥 เทรนด์ฮิต','🔥 Trending')}</div>${th}`;
+  if(th)return `<div class="sec-label" style="border:none">${blogText('เทรนด์ฮิต','Trending')}</div>${th}`;
   return `<div class="srch-empty"><i aria-hidden="true" class="fas fa-magnifying-glass-chart"></i><p>${blogText('พิมพ์เพื่อค้นหาโพสต์','Search for posts')}</p></div>`;
 }
 function searchTag(tag){
@@ -2815,7 +2833,7 @@ function navTo(n){
     S.savedView=false;
     setMN('home');setSBN('home');
     if(S.activeTag){clearTagFilter();}
-    else{D('feed-hdr-title').textContent=S.profile.webTitle||'Timeline';renderFeed();}
+    else renderFeed();
   }
   if(fm)fm.scrollTo({top:0,behavior:blogScrollBehavior()});
 }
@@ -3153,16 +3171,16 @@ function renderFeed(){
 
   if(!postsToShow.length){
     const emptyMsg=S.savedView
-      ? `<div class="sec-label">🔖 ${blogText('บันทึกไว้','Saved')}</div><div class="status"><div class="status-ico">🔖</div>${blogText('ยังไม่มีโพสต์ที่บันทึกไว้','No saved posts yet')}<br><span style="font-size:.8rem;color:var(--txt3);margin-top:4px">${blogText('กดไอคอน 🔖 ที่โพสต์เพื่อบันทึกไว้อ่านทีหลัง','Use 🔖 on a post to save it for later.')}</span></div>`
+      ? `<div class="sec-label">${blogText('บันทึกไว้','Saved')}</div><div class="status"><div class="status-ico"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-saved"/></svg></div><strong>${blogText('ยังไม่มีโพสต์ที่บันทึกไว้','No saved posts yet')}</strong><span>${blogText('กดปุ่มบันทึกใต้โพสต์เพื่อเก็บไว้อ่านทีหลัง','Choose the bookmark below a post to save it for later.')}</span></div>`
       : S.activeTag
-      ? `<div class="sec-label">#${esc(S.activeTag)}</div><div class="status"><div class="status-ico">🔍</div>${blogText('ไม่พบโพสต์ในแท็ก','No posts tagged')} #${esc(S.activeTag)}<br><button class="tag-filter-btn" style="margin-top:12px" data-click="clearTagFilter">${blogText('ดูทั้งหมด','Show all')}</button></div>`
-      : `<div class="sec-label">${blogText('ไทม์ไลน์','Timeline')}</div><div class="status"><div class="status-ico">💬</div>${blogText('ยังไม่มีโพสต์','No posts yet')}</div>`;
+      ? `<div class="sec-label">#${esc(S.activeTag)}</div><div class="status"><div class="status-ico"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"/></svg></div>${blogText('ไม่พบโพสต์ในแท็ก','No posts tagged')} #${esc(S.activeTag)}<br><button class="tag-filter-btn" style="margin-top:12px" data-click="clearTagFilter">${blogText('ดูทั้งหมด','Show all')}</button></div>`
+      : `<div class="sec-label">${blogText('ไทม์ไลน์','Timeline')}</div><div class="status"><div class="status-ico"><i class="far fa-comment" aria-hidden="true"></i></div>${blogText('ยังไม่มีโพสต์','No posts yet')}</div>`;
     feed.innerHTML=emptyMsg;
     return;
   }
 
   const count=postCountLabel(postsToShow.length);
-  const label=S.savedView?`🔖 ${blogText('บันทึกไว้','Saved')} · ${count}`:(S.activeTag?`#${esc(S.activeTag)} · ${count}`:blogText('ไทม์ไลน์','Timeline'));
+  const label=S.savedView?`${blogText('บันทึกไว้','Saved')} · ${count}`:(S.activeTag?`#${esc(S.activeTag)} · ${count}`:blogText('ไทม์ไลน์','Timeline'));
   let html=`<div class="sec-label">${label}</div>`;
   const lpQ=[];
   
@@ -3171,7 +3189,7 @@ function renderFeed(){
     const pAvSrc = esc(resolveAvatar(p.email, p.authorPic, pName, p.isMine));
     const pInit = esc((pName||'??').substring(0,2).toUpperCase());
     const isAdminPost = p.authorRole && p.authorRole.includes('admin');
-    const verifiedBadge = isAdminPost ? `<div class="verified" style="width:14px;height:14px;font-size:.42rem"><i aria-hidden="true" class="fas fa-check"></i></div>` : '';
+    const verifiedBadge = isAdminPost ? `<span class="verified"><i aria-hidden="true" class="fas fa-check"></i></span>` : '';
 
     const likes=Array.isArray(p.likes)?p.likes:[];
     const cmts=Array.isArray(p.comments)?p.comments:[];
@@ -3230,15 +3248,17 @@ function renderFeed(){
     });
 
     html+=`<article class="post" id="post-${p.rowIdx}" data-dblclick="dblLike" data-a0="" data-t0="event" data-a1="${p.rowIdx}" data-t1="number" style="animation-delay:${Math.min(i,8)*.04}s">
-      <div class="post-av-w">
-        <div class="post-av-fb">${pInit}</div>
-        <img class="post-av" width="38" height="38" src="${pAvSrc}" data-img-load="avatar" data-img-error="avatar" alt="" loading="lazy" referrerpolicy="no-referrer">
-      </div>
       <div class="post-body">
         <div class="post-hdr">
-          <span class="post-author">${esc(pName)}</span>
-          ${verifiedBadge}
-          <span class="post-time">· ${ts}</span>${menu}
+          <div class="post-av-w">
+            <div class="post-av-fb">${pInit}</div>
+            <img class="post-av" width="42" height="42" src="${pAvSrc}" data-img-load="avatar" data-img-error="avatar" alt="" loading="lazy" referrerpolicy="no-referrer">
+          </div>
+          <div class="post-byline">
+            <div class="post-author">${esc(pName)}${verifiedBadge}</div>
+            <div class="post-time">${ts}</div>
+          </div>
+          ${menu}
         </div>
         <div class="post-txt">${ptxt}</div>
         ${tagsHtml2}
@@ -3737,8 +3757,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeLightbox();closeArticleViewer();closeArticlePassword();closeMobSearch();closeSettings();closeCompose();document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'));const ep=D('emoji-panel');if(ep)ep.classList.remove('open');}
   if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();isMob()?openMobSearch():D('rw-srch').focus();}
 });
-function checkBP(){const mob=isMob();const ml=D('mob-logo');if(ml)ml.style.display=mob?'flex':'none';}
-window.addEventListener('resize',checkBP);checkBP();
 
 /* =========================================================
    NEW FEATURES: Bookmarks / Lightbox / Scroll-top /
@@ -3791,9 +3809,17 @@ function closeLightbox(){const lb=D('lightbox');if(lb&&lb.classList.contains('op
 /* ---- Scroll to top ---- */
 (function(){
   const fm=D('feed-main');if(!fm)return;
-  fm.addEventListener('scroll',()=>{const b=D('scroll-top-btn');if(b)b.classList.toggle('show',fm.scrollTop>600);},{passive:true});
+  const button=D('scroll-top-btn');
+  const update=()=>button.classList.toggle('show',Math.max(window.scrollY,fm.scrollTop)>600);
+  window.addEventListener('scroll',update,{passive:true});
+  fm.addEventListener('scroll',update,{passive:true});
+  update();
 })();
-function scrollFeedTop(){const fm=D('feed-main');if(fm)fm.scrollTo({top:0,behavior:blogScrollBehavior()});}
+function scrollFeedTop(){
+  const options={top:0,behavior:blogScrollBehavior()};
+  D('feed-main').scrollTo(options);
+  window.scrollTo(options);
+}
 
 /* ---- Double-tap to like (heart burst) ---- */
 function dblLike(e,ri){
@@ -3899,7 +3925,7 @@ async function loadArticles(opts={}){
   if(!opts.force&&articleLoadTask?.epoch===epoch)return articleLoadTask.promise;
   const requestId=++articleLoadId;
   const feed=D('feed');if(!feed)return;
-  feed.innerHTML=`<div class="art-head"><div class="sec-label" style="padding:0">📚 ${blogText('บทความ & เอกสาร','Articles & documents')}</div></div><div class="status"><div class="loader-a"></div>${blogText('กำลังโหลด...','Loading...')}</div>`;
+  feed.innerHTML=`<div class="art-head"><div class="sec-label">${blogText('บทความ & เอกสาร','Articles & documents')}</div></div><div class="status"><div class="loader-a"></div>${blogText('กำลังโหลด...','Loading...')}</div>`;
   const promise=(async()=>{
     try{
       const res=await apiRead('listArticles');
@@ -3912,7 +3938,7 @@ async function loadArticles(opts={}){
       openPendingArticle();
     }catch(e){
       if(epoch!==authEpoch||requestId!==articleLoadId||!S.articlesView)return;
-      feed.innerHTML=`<div class="art-head"><div class="sec-label" style="padding:0">📚 ${blogText('บทความ','Articles')}</div></div><div class="err-banner"><i aria-hidden="true" class="fas fa-exclamation-circle"></i><span>${blogText('โหลดบทความไม่สำเร็จ','Could not load articles')}</span><button class="retry-btn" data-click="loadArticles">${blogText('ลองใหม่','Try again')}</button></div>`;
+      feed.innerHTML=`<div class="art-head"><div class="sec-label">${blogText('บทความ','Articles')}</div></div><div class="err-banner"><i aria-hidden="true" class="fas fa-exclamation-circle"></i><span>${blogText('โหลดบทความไม่สำเร็จ','Could not load articles')}</span><button class="retry-btn" data-click="loadArticles">${blogText('ลองใหม่','Try again')}</button></div>`;
     }finally{
       if(articleLoadTask?.requestId===requestId)articleLoadTask=null;
     }
@@ -3950,7 +3976,7 @@ function renderArticlesList(){
   if(!S.articlesView)return;
   hideBlogNotFound();
   const feed=D('feed');if(!feed)return;
-  let h=`<div class="art-head"><div class="sec-label" style="padding:0">📚 ${blogText('บทความ & เอกสาร','Articles & documents')}</div>`;
+  let h=`<div class="art-head"><div class="sec-label">${blogText('บทความ & เอกสาร','Articles & documents')}</div>`;
   if(isAdmin())h+=`<button class="art-upload-btn" data-click="openArticleUpload"><i aria-hidden="true" class="fas fa-plus"></i> ${blogText('อัปโหลด','Upload')}</button>`;
   h+='</div>';
   const searchLabel=esc(blogText('ค้นหาบทความ ชื่อ หรือ #แท็ก','Search articles by title or #tag'));
@@ -3973,7 +3999,7 @@ function renderArticleItems(){
     box.innerHTML=`<div class="status"><div class="status-ico">📄</div>${blogText('ยังไม่มีบทความ','No articles yet')}${admin?`<br><span style="font-size:.8rem;color:var(--txt3)">${blogText('กด “อัปโหลด” เพื่อเพิ่มบทความแรก','Select Upload to add the first article')}</span>`:''}</div>`;return;
   }
   const list=S.articles.filter(a=>articleMatchesQuery(a,q));
-  if(!list.length){box.innerHTML=`<div class="status"><div class="status-ico">🔍</div>${blogText('ไม่พบบทความที่ตรงกับ','No articles match')} “${esc(articleQuery)}”</div>`;return;}
+  if(!list.length){box.innerHTML=`<div class="status"><div class="status-ico"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"/></svg></div>${blogText('ไม่พบบทความที่ตรงกับ','No articles match')} “${esc(articleQuery)}”</div>`;return;}
   const moveUp=esc(blogText('เลื่อนขึ้น','Move up'));
   const moveDown=esc(blogText('เลื่อนลง','Move down'));
   const edit=esc(blogText('แก้ไข','Edit'));
@@ -4403,6 +4429,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!focusedDialog)return;
 /* BUILD_ROUTING */
 
 function localizeBlogControls() {
+  D('stat-unit').textContent=postUnit(S.posts.length);
   const signIn=blogText('เข้าสู่ระบบ','Sign in');
   D('auth-btn').textContent=S.user?blogText('ออกจากระบบ','Sign out'):signIn;
   if(!S.user){
