@@ -1917,7 +1917,13 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
         <div class="sf"><label class="sl" for="si-handle" data-l10n="Handle">ชื่อผู้ใช้</label><input class="si" id="si-handle" type="text" placeholder="@koomean" aria-label="ชื่อผู้ใช้" data-l10n-aria-label="Handle"></div>
         <div class="sf"><label class="sl" for="si-bio" data-l10n="Bio">คำแนะนำตัว</label><textarea class="si" id="si-bio" placeholder="เขียนบางอย่างเกี่ยวกับตัวเอง..." aria-label="คำแนะนำตัว" data-l10n-aria-label="Bio" data-l10n-placeholder="Write a short bio…"></textarea></div>
         <div class="sf"><label class="sl" for="si-img" data-l10n="Profile photo URL">URL รูปโปรไฟล์</label><input class="si" id="si-img" type="url" placeholder="https://..." aria-label="URL รูปโปรไฟล์" data-l10n-aria-label="Profile photo URL"></div>
-        <div class="sf"><label class="sl" for="si-cover" data-l10n="Cover image URL">URL รูปปกหน้า</label><input class="si" id="si-cover" type="url" placeholder="https://..." aria-label="URL รูปปกหน้า" data-l10n-aria-label="Cover image URL"></div>
+        <div class="sf"><label class="sl" for="si-cover" data-l10n="Cover image URL">URL รูปปกหน้า</label><input class="si" id="si-cover" type="url" placeholder="https://..." aria-label="URL รูปปกหน้า" data-l10n-aria-label="Cover image URL" aria-describedby="cover-source">
+          <p class="settings-note" id="cover-source" data-l10n="The uploaded background takes priority over the image URL.">ระบบจะแสดงภาพพื้นหลังที่อัปโหลดใน Dashboard ก่อนรูปจาก URL</p>
+          <a class="cover-dashboard" href="https://dashboard.koomean.com/#appearance" target="_blank" rel="noopener noreferrer">
+            <span data-l10n="Change the Blog background in Dashboard">เปลี่ยนภาพพื้นหลัง Blog ใน Dashboard</span>
+            <i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
         <button class="save-btn" id="si-save" data-click="saveProfile">บันทึกการเปลี่ยนแปลง</button>
       </div>
     </div>
@@ -2357,17 +2363,11 @@ function applySpaceProfile(sp){
   D('prof-handle').textContent=S.profile.handle||'@koomean';
   D('prof-bio').textContent=S.profile.bio;
   D('rw-bio').textContent=S.profile.bio||'';
-  const pc=D('prof-cover');
-  if(pc){
-    if(sp.coverUrl){
-      const safeCover=imageUrl(sp.coverUrl).replace(/["'()\\]/g,'');
-      pc.classList.toggle('sky-cover',safeCover===location.origin+pc.dataset.sky);
-      pc.style.backgroundImage=`url("${safeCover}")`;
-    }else{
-      pc.classList.remove('sky-cover');
-      pc.style.backgroundImage='';
-    }
-  }
+  // The dashboard versions D1 images. Always use the cover returned by this profile.
+  const cover=safeHttpUrl(S.profile.coverUrl).replace(/["\\]/g,'');
+  D('prof-cover').style.backgroundImage=cover
+    ? `linear-gradient(180deg, rgba(6,8,13,.10), rgba(6,8,13,.60)), url("${cover}")`
+    : '';
   const init=(S.profile.name||'KM').substring(0,2).toUpperCase();
   D('av-fb').textContent=init;
   loadImg(D('av-img'),S.profile.imageUrl,D('av-fb'),init);

@@ -210,7 +210,7 @@ html[data-theme] .auth-pill:hover {
 
 html[data-theme] .auth-pill.out:hover { color: var(--err); border-color: var(--err); }
 
-/* The illustration only accompanies the original bundled night sky. */
+/* Profile cover and details */
 #prof-section {
   margin: 0 var(--feed-pad);
   border-radius: calc(var(--r) + 3px);
@@ -220,23 +220,14 @@ html[data-theme] .auth-pill.out:hover { color: var(--err); border-color: var(--e
 }
 
 .prof-cover {
-  height: clamp(142px, 29cqi, 208px);
-  background: radial-gradient(ellipse at 50% 110%, #224981, #0f1d38 84%) center / cover;
-  border: none;
+  height: clamp(150px, 15vw, 208px);
+  background-color: #101d31;
+  background-image: radial-gradient(ellipse at 45% 75%, #224466, #101d31 78%);
+  border-bottom: 1px solid var(--border);
 }
 
 .prof-cover::before, .prof-cover::after { content: none; }
-.cover-fade { display: none; }
-.sky-cover .cover-fade {
-  display: block;
-  inset: 0;
-  height: auto;
-  background:
-    url('/assets/sky-orbits.svg') center / cover no-repeat,
-    radial-gradient(ellipse at 22% 130%, rgb(58 172 255 / .62), transparent 60%),
-    radial-gradient(ellipse at 85% 0%, rgb(84 71 209 / .57), transparent 62%),
-    linear-gradient(125deg, rgb(18 36 102 / .58), transparent);
-}
+.cover-fade { background: linear-gradient(to top, rgb(9 19 33 / .23), transparent); }
 
 html[data-theme] .prof-body {
   --inset: clamp(18px, 4cqi, 27px);
@@ -319,7 +310,6 @@ html[data-theme] .prof-bio {
   html[data-theme] .prof-name { font-size: clamp(1.19rem, 6.2cqi, 1.63rem); }
   .verified { width: 16px; height: 16px; }
   html[data-theme] .prof-bio { margin-top: 7px; }
-  .sky-cover .cover-fade { background-position: 62% center; }
 }
 
 /* Keep the photograph and post text on the same left edge. */
@@ -720,7 +710,7 @@ html[data-theme] :is(.m-title, .set-hdr-t) { color: var(--txt); }
   :root { --r: 16px; --header-h: 68px; }
   html[data-theme] .feed-hdr-title { font-size: 1.19rem; }
   html[data-theme] .auth-pill { padding-inline: 14px; font-size: .84rem; }
-  .prof-cover { height: clamp(110px, 35vw, 175px); }
+  .prof-cover { height: clamp(119px, 35vw, 167px); }
   #feed { padding-top: 18px; }
   #feed > .sec-label { margin-bottom: 10px; }
   .sec-label { font-size: 1.09rem; }

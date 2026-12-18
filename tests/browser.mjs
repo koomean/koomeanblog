@@ -10,6 +10,8 @@ const malicious="x');window.__xss=1;//";
 const posts=[{rowIdx:2,authorName:"Koo Mean O'Neil",authorPic:'https://media.example.invalid/avatar.png',email:'admin@example.invalid',timestamp:'2026-10-08T10:00:00Z',content:'แบ่งปันเรื่องราว เทคโนโลยี และสิ่งที่น่าสนใจ #technology',hashtags:[malicious,'technology'],mediaUrl:'https://media.example.invalid/photo.svg',comments:[{name:"O'Neil",email:'reader@example.invalid',text:'น่าสนใจครับ',time:1791453600000}],likesCount:3,views:15}];
 const articles=[{rowIdx:2,title:'บทความ HTML แบบโต้ตอบ',type:'html',fileId:'article:2',tags:['technology'],locked:false,views:2},{rowIdx:3,title:'ลิงก์ภายนอก',type:'link',url:'https://example.org/',tags:['reference'],locked:false},{rowIdx:4,title:'บทความใส่รหัส',type:'html',hasPassword:true,locked:true,tags:[],views:1}];
 const htmlArticle='<h1 id="heading">Interactive article</h1><button id="counter">Count 0</button><script>let n=0;document.querySelector("#counter").onclick=()=>document.querySelector("#counter").textContent="Count "+(++n);try{parent.__escaped=1}catch{}<\/script>';
+const imageEndpoint='https://koomean-proxy.meanchannel52.workers.dev/?action=profileImage&site=blog&kind=background&v=';
+let profileCover=imageEndpoint+'1';
 let delayArticle=null,failPosts=false;
 page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
 await page.addInitScript(()=>{document.addEventListener('securitypolicyviolation',e=>{window.__cspViolations=(window.__cspViolations||[]).concat(e.violatedDirective+': '+e.blockedURI)});if(window.top===window)localStorage.setItem('kms_v3',JSON.stringify({idToken:'legacy-sensitive-token'}))});
@@ -30,10 +32,11 @@ await page.context().route('https://translate.google.com/**',route=>{
 });
 await page.route('https://koomean-proxy.meanchannel52.workers.dev/**',async r=>{
  if(new URL(r.request().url()).pathname==='/blog-article-sandbox.html')return r.fulfill({contentType:'text/html',headers:{'Content-Security-Policy':'frame-ancestors https://blog.koomean.com; sandbox allow-scripts allow-popups'},body:fs.readFileSync('article-sandbox.html')});
+ if(r.request().url().startsWith(imageEndpoint))return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300"><rect width="900" height="300" fill="#102945"/></svg>'});
  const request=r.request(),p=new URLSearchParams(request.postData()||'');let a=p.get('action');if(request.headers()['content-type']?.includes('json'))a=JSON.parse(request.postData()).action;
  calls.push(a);const result={success:true};
  if(a==='maintenanceStatus')result.maintenance={active:false};
- if(a==='all'){Object.assign(result,{spaceProfile:{webTitle:'Koo Mean Blog',name:'Koo Mean',bio:'พื้นที่แบ่งปันเรื่องราวและความคิด',handle:'@koomean'},posts,...(p.get('idToken')?{user:{email:'admin@example.invalid',role:'admin'},allUsers:[]}:{})});}
+ if(a==='all'){Object.assign(result,{spaceProfile:{webTitle:'Koo Mean Blog',name:'Koo Mean',bio:'พื้นที่แบ่งปันเรื่องราวและความคิด',handle:'@koomean',coverUrl:profileCover},posts,...(p.get('idToken')?{user:{email:'admin@example.invalid',role:'admin'},allUsers:[]}:{})});}
  if(a==='postsOnly'){if(failPosts)return r.fulfill({status:429,json:{code:429,message:'busy'}});result.posts=posts;}
  if(a==='listArticles')result.articles=articles;
  if(a==='articleContent'){if(delayArticle)await delayArticle;result.content=htmlArticle;}
@@ -50,17 +53,10 @@ try{
      getComputedStyle(document.querySelector('.post-txt')).fontFamily.includes('Plus Jakarta Sans')&&
      getComputedStyle(document.querySelector('.feed-hdr-title')).fontFamily.includes('Bricolage Grotesque');
  }),'Thai uses the bundled Noto face and Latin keeps the existing text and heading families');
- const originalSky=Object.keys(JSON.parse(fs.readFileSync('src/media-map.json','utf8'))).find(url=>url.includes('kind=background'));
- check(await page.evaluate(sky=>{
-   const cover=D('prof-cover'),profile=S.profile;
-   const illustrated=()=>getComputedStyle(cover.querySelector('.cover-fade')).display!=='none';
-   applySpaceProfile({...profile,coverUrl:sky});
-   const bundled=illustrated();
-   applySpaceProfile({...profile,coverUrl:'https://media.example.invalid/custom.svg'});
-   const custom=!illustrated()&&cover.style.backgroundImage.includes('custom.svg');
-   applySpaceProfile(profile);
-   return bundled&&custom&&!illustrated();
- },originalSky),'the sky illustration only accompanies the original cover');
+ check(await page.evaluate(url=>{
+   const cover=D('prof-cover');
+   return getComputedStyle(cover).backgroundImage.includes(url)&&!getComputedStyle(cover.querySelector('.cover-fade')).backgroundImage.includes('url(');
+ },profileCover),'profile cover uses the current D1 image without a second image layer');
  check(await page.evaluate(()=>!localStorage.getItem('kms_v3')),'legacy JWT removed from persistent storage');
  await page.locator('.post-tag').first().click();check(await page.evaluate(()=>!window.__xss),'malicious hashtag is inert data when clicked');
  await page.evaluate(()=>{clearTagFilter();S.posts[0].hashtags=['technology'];renderFeed()});
@@ -80,6 +76,8 @@ try{
  check(!requests.some(u=>u.startsWith('https://accounts.google.com/')),'reading and interacting does not download Google Sign-In');
  await page.locator('#auth-btn').click();await page.waitForFunction(()=>document.getElementById('login-modal').contains(document.activeElement));check(requests.some(u=>u.startsWith('https://accounts.google.com/')),'Google library loads only on explicit sign in');
  await page.keyboard.press('Tab');check(await page.evaluate(()=>D('login-modal').contains(document.activeElement)),'keyboard focus stays in login dialog');await page.keyboard.press('Escape');
+ // The next API response reflects a dashboard upload.
+ profileCover=imageEndpoint+'2';
  await page.evaluate(()=>handleCredentialResponse({credential:'eyJhbGciOiJub25lIn0.'+btoa(JSON.stringify({email:'admin@example.invalid',name:'Admin',picture:'https://media.example.invalid/avatar.svg',exp:Math.floor(Date.now()/1000)+3600}))+'.test'}));await page.waitForSelector('#creator.show');
  check(await page.evaluate(()=>isSaved(S.posts[0])),'bookmarks remain stable when switching between public and authenticated identity');
  check(await page.evaluate(()=>S.user.role==='admin'&&!localStorage.getItem('kms_v3')&&!('idToken' in S.user)),'authenticated identity is verified by API and JWT stays in tab memory');
@@ -91,6 +89,11 @@ try{
  await page.locator('#sub-account [data-click="closeSub"]').click();
  await page.locator('#admin-grp [data-a0="profile-edit"]').click();
  check(await page.locator('#sub-profile-edit.open #si-title').inputValue()==='Koo Mean Blog','admin profile editor opens with the current site title');
+ check(await page.locator('#si-cover').inputValue()===profileCover&&
+   await page.locator('#prof-cover').evaluate((el,url)=>getComputedStyle(el).backgroundImage.includes(url),profileCover),
+   'a changed cover version reaches both the page and the admin editor');
+ check(await page.locator('#sub-profile-edit .cover-dashboard').getAttribute('href')==='https://dashboard.koomean.com/#appearance',
+   'the profile editor links to the existing dashboard image manager');
  await page.keyboard.press('Escape');
  check(await page.evaluate(()=>!D('set-main').inert&&document.activeElement?.dataset.a0==='profile-edit'&&D('set-panel').classList.contains('open')),'Escape leaves the profile editor and restores focus to its settings row');
  await page.keyboard.press('Escape');

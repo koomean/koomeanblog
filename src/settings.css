@@ -424,6 +424,19 @@ html[data-density="compact"] .settings-preview {
   outline-offset: 2px;
 }
 
+.cover-dashboard {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.cover-dashboard:hover { text-decoration: underline; }
+
 .set-panel .save-btn {
   min-height: 44px;
   background: var(--accent-fill, #2b5796);

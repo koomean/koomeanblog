@@ -12,10 +12,9 @@
 <link rel="canonical" href="https://blog.koomean.com/settings">
 <title id="web-title">ตั้งค่า · Koo Mean Blog</title>
 <link rel="preconnect" href="https://koomean-proxy.meanchannel52.workers.dev" crossorigin>
-<link rel="preload" as="image" fetchpriority="high" href="/assets/media-c34486913565949c.webp">
 <link rel="preload" href="/assets/jakarta-cd8db90cd950.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/blog-92c225da02299521.css">
-<script src="/assets/app-db299da25d2e355f.js" defer></script>
+<link rel="stylesheet" href="/assets/blog-b57ab5242776c319.css">
+<script src="/assets/app-d6f42e537460959e.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#feed-main" data-l10n="Skip to content">ข้ามไปยังเนื้อหา</a>
@@ -91,7 +90,7 @@
         <nav class="not-found-actions" aria-label="กลับไปยังเนื้อหา" data-l10n-aria-label="Browse content"><a class="not-found-primary" href="/" data-click="navTo" data-a0="home" data-t0="string" data-l10n="Back to home">กลับหน้าหลัก</a><a href="/article" data-click="navTo" data-a0="articles" data-t0="string" data-l10n="Browse all articles">ดูบทความทั้งหมด</a></nav>
       </section>
       <section id="prof-section">
-        <div class="prof-cover sky-cover" id="prof-cover" data-sky="/assets/media-c34486913565949c.webp" style="background-image:url('/assets/media-c34486913565949c.webp')"><div class="cover-fade"></div></div>
+        <div class="prof-cover" id="prof-cover"><div class="cover-fade"></div></div>
         <div class="prof-body">
           <div class="prof-av-ring">
             <div class="prof-av-inner">
@@ -411,7 +410,13 @@
         <div class="sf"><label class="sl" for="si-handle" data-l10n="Handle">ชื่อผู้ใช้</label><input class="si" id="si-handle" type="text" placeholder="@koomean" aria-label="ชื่อผู้ใช้" data-l10n-aria-label="Handle"></div>
         <div class="sf"><label class="sl" for="si-bio" data-l10n="Bio">คำแนะนำตัว</label><textarea class="si" id="si-bio" placeholder="เขียนบางอย่างเกี่ยวกับตัวเอง..." aria-label="คำแนะนำตัว" data-l10n-aria-label="Bio" data-l10n-placeholder="Write a short bio…"></textarea></div>
         <div class="sf"><label class="sl" for="si-img" data-l10n="Profile photo URL">URL รูปโปรไฟล์</label><input class="si" id="si-img" type="url" placeholder="https://..." aria-label="URL รูปโปรไฟล์" data-l10n-aria-label="Profile photo URL"></div>
-        <div class="sf"><label class="sl" for="si-cover" data-l10n="Cover image URL">URL รูปปกหน้า</label><input class="si" id="si-cover" type="url" placeholder="https://..." aria-label="URL รูปปกหน้า" data-l10n-aria-label="Cover image URL"></div>
+        <div class="sf"><label class="sl" for="si-cover" data-l10n="Cover image URL">URL รูปปกหน้า</label><input class="si" id="si-cover" type="url" placeholder="https://..." aria-label="URL รูปปกหน้า" data-l10n-aria-label="Cover image URL" aria-describedby="cover-source">
+          <p class="settings-note" id="cover-source" data-l10n="The uploaded background takes priority over the image URL.">ระบบจะแสดงภาพพื้นหลังที่อัปโหลดใน Dashboard ก่อนรูปจาก URL</p>
+          <a class="cover-dashboard" href="https://dashboard.koomean.com/#appearance" target="_blank" rel="noopener noreferrer">
+            <span data-l10n="Change the Blog background in Dashboard">เปลี่ยนภาพพื้นหลัง Blog ใน Dashboard</span>
+            <i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
         <button class="save-btn" id="si-save" data-click="saveProfile">บันทึกการเปลี่ยนแปลง</button>
       </div>
     </div>

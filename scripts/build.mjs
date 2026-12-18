@@ -13,13 +13,6 @@ html=html.replace('/* BUILD_MEDIA_MAP */{}',fs.readFileSync('src/media-map.json'
 // Keep the vendored tracker in sync with Koo Mean Status public/presence.js.
 const presence=fs.readFileSync('src/presence.js','utf8');
 const scripts=[presence],styles=[fs.readFileSync('src/vendor.css','utf8'),fs.readFileSync('src/maintenance.css','utf8'),fs.readFileSync('src/not-found.css','utf8')];
-const cover=JSON.parse(fs.readFileSync('media-optimization.json','utf8')).find(item=>item.kind==='cover');
-if(cover){
- const coverPath='/assets/'+cover.file;
- html=html.replace('<div class="prof-cover" id="prof-cover">',`<div class="prof-cover sky-cover" id="prof-cover" data-sky="${coverPath}" style="background-image:url('${coverPath}')">`);
- html=html.replace('</head>','<link rel="preload" as="image" fetchpriority="high" href="'+coverPath+'">\n</head>');
-}
-
 html=html.replace(/<style>([\s\S]*?)<\/style>/g,(_,css)=>{styles.push(css);return ''});
 for(const file of ['site-design.css','preferences.css','settings.css','post-translation.css'])styles.push(fs.readFileSync('src/'+file,'utf8'));
 html=html.replace(/<script>([\s\S]*?)<\/script>/g,(_,js)=>{scripts.push(js);return ''});
@@ -54,9 +47,11 @@ fs.writeFileSync('assets/'+themeName,theme);
 const errorHtml=fs.readFileSync('src/404.html','utf8').replace('<!-- BUILD_404_ASSETS -->',`<meta http-equiv="Content-Security-Policy" content="${policy}"><link rel="stylesheet" href="/assets/${cssName}"><script src="/assets/${themeName}" defer></script>`);
 fs.writeFileSync('404.html',errorHtml);
 
-// Keep the previous release assets for HTML cached during a Pages rollout. Repeated local/CI builds must not retain intermediate assets.
+// A quick follow-up release can land while the CDN still serves HTML from two releases ago.
+// Use the committed manifest so repeated local builds never retain intermediate assets.
 const current=[cssName,jsName,themeName],old=[released?.css?.file,released?.js?.file,released?.notFound?.themeFile].filter(Boolean);
-const previousAssets=(old.every(file=>current.includes(file))?released?.previousAssets||[]:old).filter(file=>/^(?:app|blog|theme)-[a-f0-9]+\.(?:js|css)$/.test(file)&&!current.includes(file));
+const history=[...new Set([...old,...(released?.previousAssets||[])])].filter(file=>/^(?:app|blog|theme)-[a-f0-9]+\.(?:js|css)$/.test(file)&&!current.includes(file));
+const previousAssets=['blog-','app-','theme-'].flatMap(prefix=>history.filter(file=>file.startsWith(prefix)).slice(0,2));
 for(const file of previousAssets)if(!fs.existsSync('assets/'+file))fs.writeFileSync('assets/'+file,execFileSync('git',['show','HEAD:assets/'+file],{stdio:['ignore','pipe','ignore']}));
 for(const file of fs.readdirSync('assets'))if(/^(?:app|blog|theme)-[a-f0-9]+\.(?:js|css)$/.test(file)&&![...current,...previousAssets].includes(file))fs.unlinkSync('assets/'+file);
 fs.writeFileSync('build-manifest.json',JSON.stringify({htmlBytes:Buffer.byteLength(html),css:{file:cssName,bytes:Buffer.byteLength(css)},js:{file:jsName,bytes:Buffer.byteLength(js)},notFound:{themeFile:themeName},previousAssets},null,2)+'\n');

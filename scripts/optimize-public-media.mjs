@@ -3,7 +3,7 @@ import fs from 'node:fs';import {createHash} from 'node:crypto';import {createRe
 const require=createRequire(import.meta.url),sharp=require(process.env.BLOG_SHARP_PATH||'sharp');
 const endpoint='https://koomean-proxy.meanchannel52.workers.dev';
 const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Origin:'https://blog.koomean.com'},body:'action=all',signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error('Public Blog API failed');const data=await r.json();
-const images=[{url:data.spaceProfile?.imageUrl,max:256,kind:'avatar'},{url:data.spaceProfile?.coverUrl,max:1600,kind:'cover'},...(data.posts||[]).filter(p=>p.mediaUrl).map(p=>({url:p.mediaUrl,max:1600,kind:'post'}))];
+const images=[{url:data.spaceProfile?.imageUrl,max:256,kind:'avatar'},...(data.posts||[]).filter(p=>p.mediaUrl).map(p=>({url:p.mediaUrl,max:1600,kind:'post'}))];
 const map={},report=[];fs.mkdirSync('assets',{recursive:true});
 for(const item of images){
  if(!item.url)continue;const url=new URL(item.url);
