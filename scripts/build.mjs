@@ -5,7 +5,9 @@ import {execFileSync} from 'node:child_process';
 let released;
 try{released=JSON.parse(execFileSync('git',['show','HEAD:build-manifest.json'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}))}catch{try{released=JSON.parse(fs.readFileSync('build-manifest.json','utf8'))}catch{}}
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,16);
-let html=fs.readFileSync('src/index.html','utf8').replace('/* BUILD_THEME */',fs.readFileSync('src/theme.js','utf8')).replace('/* BUILD_MAINTENANCE */',fs.readFileSync('src/maintenance.js','utf8')).replace('/* BUILD_ROUTING */',fs.readFileSync('src/routing.js','utf8'));
+const statusLink=fs.readFileSync('src/status-link.html','utf8').trim();
+const pageTemplate=file=>fs.readFileSync('src/'+file,'utf8').replaceAll('<!-- BUILD_STATUS_LINK -->',statusLink);
+let html=pageTemplate('index.html').replace('/* BUILD_THEME */',fs.readFileSync('src/theme.js','utf8')).replace('/* BUILD_MAINTENANCE */',fs.readFileSync('src/maintenance.js','utf8')).replace('/* BUILD_ROUTING */',fs.readFileSync('src/routing.js','utf8'));
 html=html.replace('/* BUILD_PREFERENCES */',fs.readFileSync('src/preferences.js','utf8'));
 const localization=fs.readFileSync('src/localization.js','utf8');
 html=html.replace('/* BUILD_LOCALIZATION */',localization).replace('/* BUILD_POST_TRANSLATION */',fs.readFileSync('src/post-translation.js','utf8'));
@@ -44,7 +46,7 @@ window.addEventListener('storage', event => {
 const theme=(await transform(notFoundScript,{loader:'js',minify:true,target:'es2022'})).code;
 const themeName='theme-'+hash(theme)+'.js';
 fs.writeFileSync('assets/'+themeName,theme);
-const errorHtml=fs.readFileSync('src/404.html','utf8').replace('<!-- BUILD_404_ASSETS -->',`<meta http-equiv="Content-Security-Policy" content="${policy}"><link rel="stylesheet" href="/assets/${cssName}"><script src="/assets/${themeName}" defer></script>`);
+const errorHtml=pageTemplate('404.html').replace('<!-- BUILD_404_ASSETS -->',`<meta http-equiv="Content-Security-Policy" content="${policy}"><link rel="stylesheet" href="/assets/${cssName}"><script src="/assets/${themeName}" defer></script>`);
 fs.writeFileSync('404.html',errorHtml);
 
 // A quick follow-up release can land while the CDN still serves HTML from two releases ago.

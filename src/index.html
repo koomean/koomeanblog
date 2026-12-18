@@ -1567,6 +1567,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
         <div class="logo-mark mob-logo" id="mob-logo">KM</div>
         <h1 class="feed-hdr-title" id="feed-hdr-title">Timeline</h1>
       </div>
+      <!-- BUILD_STATUS_LINK -->
       <button class="auth-pill" id="auth-btn" data-click="onAuthClick">Sign In</button>
     </div>
 
@@ -1703,6 +1704,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
 <div class="mob-srch-overlay" id="mob-srch">
   <div class="mob-srch-hdr">
     <div class="mob-sbox"><i aria-hidden="true" class="fas fa-magnifying-glass"></i><input class="mob-sinput" id="mob-srch-in" placeholder="ค้นหาโพสต์..." autocomplete="off" aria-label="ค้นหาโพสต์..." data-l10n-aria-label="Search posts…" data-l10n-placeholder="Search posts…"></div>
+    <!-- BUILD_STATUS_LINK -->
     <button class="mob-srch-cancel" data-click="closeMobSearch" data-l10n="Cancel">ยกเลิก</button>
   </div>
   <div class="mob-srch-body" id="mob-srch-body"><div class="srch-empty"><i aria-hidden="true" class="fas fa-magnifying-glass-chart"></i><p data-l10n="Type to search posts">พิมพ์เพื่อค้นหาโพสต์</p></div></div>
@@ -1759,6 +1761,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
       <header class="set-hdr">
         <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-settings"/></svg>
         <h2 class="set-hdr-t" id="settings-title" data-l10n="Settings">ตั้งค่า</h2>
+        <!-- BUILD_STATUS_LINK -->
         <button type="button" class="set-close" data-click="closeSettings" aria-label="ปิดหน้าตั้งค่า" data-l10n-aria-label="Close Settings"><i aria-hidden="true" class="fas fa-times"></i></button>
       </header>
       <div class="set-body">
@@ -2020,6 +2023,7 @@ html[data-theme="light"] .post:hover{box-shadow:0 6px 18px #25344b12}
 <div class="article-viewer" id="article-viewer">
   <div class="av-hdr">
     <div class="av-title" id="av-title">บทความ</div>
+    <!-- BUILD_STATUS_LINK -->
     <button class="av-close" id="av-share" data-click="shareArticle" title="แชร์บทความ" aria-label="แชร์" data-l10n-aria-label="Share" data-l10n-title="Share article"><i aria-hidden="true" class="fas fa-share-nodes"></i></button>
     <button class="av-close" data-click="closeArticleViewer" aria-label="ปิด" data-l10n-aria-label="Close"><i aria-hidden="true" class="fas fa-times"></i></button>
   </div>
@@ -4415,7 +4419,7 @@ function dialogFocusables(el){return [...el.querySelectorAll('button:not(:disabl
 function syncDialogFocus(){
  const next=dialogIds.map(D).filter(el=>el?.classList.contains('open')).sort((a,b)=>Number(getComputedStyle(b).zIndex)-Number(getComputedStyle(a).zIndex))[0]||null;
  if(next===focusedDialog)return;
- if(next){if(!focusedDialog)returnFocus=document.activeElement;focusedDialog=next;next.setAttribute('role','dialog');next.setAttribute('aria-modal','true');updateDialogLabel(next);next.tabIndex=-1;(dialogFocusables(next)[0]||next).focus({preventScroll:true});}
+ if(next){if(!focusedDialog)returnFocus=document.activeElement;focusedDialog=next;next.setAttribute('role','dialog');next.setAttribute('aria-modal','true');updateDialogLabel(next);next.tabIndex=-1;(dialogFocusables(next).find(el=>!el.matches('.status-link'))||next).focus({preventScroll:true});}
  else{focusedDialog=null;returnFocus?.isConnected&&returnFocus.focus({preventScroll:true});returnFocus=null;}
 }
 function updateDialogLabel(dialog) {

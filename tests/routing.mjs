@@ -80,6 +80,27 @@ const notFoundVisible=page=>page.locator('#page-not-found').waitFor({state:'visi
 async function articleReady(page){await page.frameLocator('#av-body iframe').locator('#routing-article-heading').waitFor()}
 
 try{
+ await test('Status Check stays accessible in desktop and compact page headers',async({page})=>{
+  await page.goto(origin+'/');await page.locator('#post-2').waitFor();
+  const statusIn=header=>page.locator(header).getByRole('link',{name:'Status Check'});
+  const link=statusIn('.feed-hdr');
+  assert.equal(await link.getAttribute('href'),'https://status.koomean.com/');
+  assert.equal(await link.getAttribute('target'),'_blank');
+  assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+  assert.ok(await link.locator('span').isVisible());
+  await page.setViewportSize({width:320,height:640});
+  for(const [route,header] of [['/','.feed-hdr'],['/search','.mob-srch-hdr'],['/settings','.set-hdr'],['/article?article=2','.av-hdr'],['/missing-page','header']]){
+   if(route!=='/')await page.goto(origin+route);
+   const compact=statusIn(header);
+   await compact.click({trial:true});
+   assert.equal(await compact.evaluate(el=>el===document.activeElement),false,route);
+   assert.equal(await compact.locator('span').isVisible(),false);
+   assert.ok(await compact.locator('svg').isVisible());
+   const box=await compact.boundingBox();
+   assert.ok(box.width>=40&&box.height>=40&&box.x>=0&&box.x+box.width<=320,route);
+   assert.ok(await page.locator(header).evaluate(el=>el.scrollWidth<=el.clientWidth),route);
+  }
+ });
  await test('an English device sees English settings and the English 404 by default',async({page})=>{
   await page.goto(origin+'/settings');await page.locator('#set-panel.open').waitFor();
   assert.equal(await page.locator('#settings-language').inputValue(),'auto');
